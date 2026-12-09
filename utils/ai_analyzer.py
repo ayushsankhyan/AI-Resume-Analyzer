@@ -1,3 +1,5 @@
+import os
+
 from groq import Groq
 import json
 import re
@@ -84,7 +86,7 @@ Job Description:
 
     response = client.chat.completions.create(
 
-        model="llama-3.3-70b-versatile",
+        model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
 
         messages=[
             {
@@ -105,43 +107,9 @@ Job Description:
     )
 
     try:
-        match = re.search(
-            r"\{.*\}",
-            content,
-            re.DOTALL
-        )
-
-        if match:
-            print("\n========== GROQ RESPONSE ==========\n")
-            print(content)
-            print("\n===================================\n")
-
-        return json.loads(
-            match.group()
-        )
-
-    except Exception as e:
-        print("\n========== ERROR ==========\n")
-        print(e)
-
-        print("\n========== RAW GROQ RESPONSE ==========\n")
-        print(content)
-
-        print("\n=======================================\n")
-
-    return {
-        "technical_score": 0,
-        "projects_score": 0,
-        "education_score": 0,
-        "tools_score": 0,
-        "domain_score": 0,
-        "ats_score": 0,
-        "job_fit": "Unknown",
-        "matching_skills": [],
-        "missing_skills": [],
-        "strengths": [],
-        "weaknesses": [],
-        "resume_improvements": [],
-        "interview_questions": [],
-        "executive_summary": f"Parse Error:\n{content[:1000]}"
-    }
+        match = re.search(r"\{.*\}", content, re.DOTALL)
+        if match is None:
+            raise ValueError("Model response is missing a JSON object")
+        return json.loads(match.group())
+    except (TypeError, ValueError) as error:
+        raise ValueError("The model returned an invalid analysis. Please retry.") from error

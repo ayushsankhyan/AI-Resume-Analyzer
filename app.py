@@ -182,7 +182,7 @@ if resume_file and jd_file:
 
         if st.button(
             "🚀 Analyze Resume",
-            use_container_width=True
+            width="stretch"
         ):
 
             with st.spinner(
@@ -197,11 +197,15 @@ if resume_file and jd_file:
                     jd_file
                 )
 
-                result = analyze_resume(
-                    api_key,
-                    resume_text,
-                    jd_text
-                )
+                try:
+                    result = analyze_resume(
+                        api_key,
+                        resume_text,
+                        jd_text
+                    )
+                except ValueError as error:
+                    st.error(str(error))
+                    st.stop()
 
             ats_score = result.get(
                 "ats_score",
@@ -389,7 +393,7 @@ if resume_file and jd_file:
                     pdf_file,
                     file_name="AI_Resume_Report.pdf",
                     mime="application/pdf",
-                    use_container_width=True
+                    width="stretch"
                 )
 
 # --------------------------------------------------
