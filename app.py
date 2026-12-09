@@ -182,7 +182,7 @@ if resume_file and jd_file:
 
         if st.button(
             "🚀 Analyze Resume",
-            use_container_width=True
+            width="stretch"
         ):
 
             with st.spinner(
@@ -393,7 +393,7 @@ if resume_file and jd_file:
                     pdf_file,
                     file_name="AI_Resume_Report.pdf",
                     mime="application/pdf",
-                    use_container_width=True
+                    width="stretch"
                 )
 
 # --------------------------------------------------
