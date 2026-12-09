@@ -197,11 +197,15 @@ if resume_file and jd_file:
                     jd_file
                 )
 
-                result = analyze_resume(
-                    api_key,
-                    resume_text,
-                    jd_text
-                )
+                try:
+                    result = analyze_resume(
+                        api_key,
+                        resume_text,
+                        jd_text
+                    )
+                except ValueError as error:
+                    st.error(str(error))
+                    st.stop()
 
             ats_score = result.get(
                 "ats_score",
